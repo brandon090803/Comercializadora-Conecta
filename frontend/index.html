@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comercializadora Conecta</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <!-- MENÚ LATERAL -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>Conecta</h2>
+                <p>Sistema de gestión comercial</p>
+            </div>
+
+            <nav>
+                <a href="#inicio" id="link-inicio" class="activo">Inicio</a>
+                <a href="#productos" id="link-productos">Productos</a>
+                <a href="#inventarios" id="link-inventarios">Inventarios</a>
+                <a href="#ventas" id="link-ventas">Ventas</a>
+                <a href="#sincronizacion" id="link-sincronizacion">Sincronización</a>
+                <a href="#reportes" id="link-reportes">Reportes</a>
+                <a href="#mercancia" id="link-mercancia">Mercancía</a>
+            </nav>
+
+            <div class="usuario">
+                <p>Usuario: Administrador</p>
+                <p>Sucursal: Centro</p>
+            </div>
+
+        </aside>
+
+<!-- CONTENIDO PRINCIPAL -->
+        <main class="contenido">
+
+            <header class="encabezado">
+                <div>
+                    <h1>Panel de control</h1>
+                    <p>Bienvenido al sistema de Comercializadora Conecta</p>
+                </div>
+
+                <div class="estado-conexion" id="indicador-conexion">
+                    <span class="indicador"></span>
+                    <span id="texto-conexion">Verificando conexión...</span>
+                </div>
+            </header>
+
+<!-- INDICADORES -->
+            
+<section class="indicadores">
+
+    <div class="tarjeta">
+        <h3>Productos registrados</h3>
+        <p class="numero" id="total-productos">0</p>
+        <span>Productos activos</span>
+    </div>
+
+    <div class="tarjeta">
+        <h3>Inventario local</h3>
+        <p class="numero" id="total-inventario">0</p>
+        <span>Unidades disponibles</span>
+    </div>
+
+    <div class="tarjeta">
+        <h3>Ventas realizadas</h3>
+        <p class="numero" id="total-ventas">0</p>
+        <span>Operaciones registradas</span>
+    </div>
+
+    <div class="tarjeta">
+        <h3>Valor total vendido</h3>
+        <p class="numero" id="valor-total-vendido">$0</p>
+        <span>Valor acumulado de ventas</span>
+    </div>
+
+    <div class="tarjeta">
+        <h3>Ventas pendientes</h3>
+        <p class="numero" id="total-ventas-pendientes">0</p>
+        <span>Esperando sincronización</span>
+    </div>
+
+    <div class="tarjeta">
+        <h3>Ventas sincronizadas</h3>
+        <p class="numero" id="total-sincronizadas">0</p>
+        <span>Recibidas por el servidor central</span>
+    </div>
+
+</section>
+
+
+<!-- ACTIVIDAD -->
+            <section class="actividad">
+
+                <h2>Resumen del sistema</h2>
+
+                <p>
+                    Desde este panel podrás administrar los productos,
+                    controlar las existencias, registrar ventas y consultar
+                    el estado de sincronización con el servidor central.
+                </p>
+
+                <div class="mensaje">
+                    Sistema de gestión de inventarios y ventas
+                </div>
+
+            </section>
+            <!-- MÓDULO DE PRODUCTOS -->
+            <section id="vista-productos" hidden>
+
+    <div class="encabezado">
+        <div>
+            <h1>Gestión de productos</h1>
+            <p>Consulta de productos registrados en la sucursal.</p>
+        </div>
+    </div>
+
+    <div class="actividad">
+
+        <h2>Listado de productos</h2>
+
+        <table class="tabla-productos">
+
+            <thead>
+                <tr>
+                    <th>SKU</th>
+                    <th>Producto</th>
+                    <th>Descripción</th>
+                    <th>Precio</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+
+            <tbody id="lista-productos">
+                <tr>
+                    <td colspan="5">Cargando productos...</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- MÓDULO DE INVENTARIOS -->
+<section id="vista-inventarios" hidden>
+
+    <div class="encabezado">
+        <div>
+            <h1>Gestión de inventarios</h1>
+            <p>Consulta de existencias de la sucursal.</p>
+        </div>
+    </div>
+
+    <div class="actividad">
+
+        <h2>Inventario disponible</h2>
+
+        <table class="tabla-productos">
+
+            <thead>
+                <tr>
+                    <th>SKU</th>
+                    <th>Producto</th>
+                    <th>Existencias</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+
+            <tbody id="lista-inventarios">
+                <tr>
+                    <td colspan="4">Cargando inventario...</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- MÓDULO DE VENTAS -->
+<section id="vista-ventas" hidden>
+
+    <div class="encabezado">
+        <div>
+            <h1>Gestión de ventas</h1>
+            <p>Registro de ventas de la sucursal.</p>
+        </div>
+    </div>
+
+    <div class="actividad">
+
+        <h2>Registrar nueva venta</h2>
+
+        <form id="formulario-venta">
+
+            <div class="formulario-grupo">
+                <label for="producto-venta">Seleccionar producto</label>
+                <select id="producto-venta" required>
+                    <option value="">Cargando productos...</option>
+                </select>
+            </div>
+
+            <div class="formulario-grupo">
+                <label for="cantidad-venta">Cantidad</label>
+                <input
+                    type="number"
+                    id="cantidad-venta"
+                    min="1"
+                    value="1"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="boton-registrar">
+                Registrar venta
+            </button>
+
+        </form>
+
+        <div id="mensaje-venta"></div>
+
+    </div>
+
+    <div class="actividad" style="margin-top: 25px;">
+
+        <h2>Ventas pendientes de sincronización</h2>
+
+        <table class="tabla-productos">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Código de operación</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+
+            <tbody id="lista-ventas-pendientes">
+                <tr>
+                    <td colspan="4">Sin información disponible</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- MÓDULO DE MERCANCÍA -->
+<section id="vista-mercancia" hidden>
+
+    <div class="encabezado">
+        <div>
+            <h1>Gestión de mercancía</h1>
+            <p>Registro de productos nuevos e ingreso de mercancía a la sucursal.</p>
+        </div>
+    </div>
+
+    <div class="actividad">
+
+        <h2>Registrar entrada de mercancía</h2>
+
+        <form id="formulario-mercancia">
+
+            <div class="formulario-grupo">
+                <label for="sku-mercancia">Código SKU</label>
+                <input
+                    type="text"
+                    id="sku-mercancia"
+                    placeholder="Ejemplo: PROD007"
+                    required
+                >
+            </div>
+
+            <div class="formulario-grupo">
+                <label for="nombre-mercancia">Nombre del producto</label>
+                <input
+                    type="text"
+                    id="nombre-mercancia"
+                    placeholder="Nombre del producto"
+                >
+            </div>
+
+            <div class="formulario-grupo">
+                <label for="descripcion-mercancia">Descripción</label>
+                <input
+                    type="text"
+                    id="descripcion-mercancia"
+                    placeholder="Descripción del producto"
+                >
+            </div>
+
+            <div class="formulario-grupo">
+                <label for="precio-mercancia">Precio unitario</label>
+                <input
+                    type="number"
+                    id="precio-mercancia"
+                    min="0"
+                    step="0.01"
+                    placeholder="Ejemplo: 950000"
+                >
+            </div>
+
+            <div class="formulario-grupo">
+                <label for="cantidad-mercancia">Cantidad recibida</label>
+                <input
+                    type="number"
+                    id="cantidad-mercancia"
+                    min="1"
+                    value="1"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="boton-registrar">
+                Registrar mercancía
+            </button>
+
+        </form>
+
+        <div id="mensaje-mercancia"></div>
+
+    </div>
+
+</section>
+
+<!-- MÓDULO DE SINCRONIZACIÓN -->
+<section id="vista-sincronizacion" hidden>
+
+    <div class="encabezado">
+        <div>
+            <h1>Sincronización de datos</h1>
+            <p>Comunicación entre la sucursal y el servidor central.</p>
+        </div>
+    </div>
+
+    <div class="indicadores">
+
+        <div class="tarjeta">
+            <h3>Ventas pendientes</h3>
+            <p class="numero" id="total-pendientes">0</p>
+            <span>Esperando sincronización</span>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Estado del servidor</h3>
+            <p class="numero" id="estado-servidor">Verificando</p>
+            <span>Conexión central</span>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Último proceso</h3>
+            <p class="numero" id="ultima-sincronizacion">--</p>
+            <span>Última ejecución</span>
+        </div>
+
+    </div>
+
+    <div class="actividad">
+
+        <h2>Administración de sincronización</h2>
+
+        <p>
+            Ejecuta el proceso para enviar las ventas pendientes
+            de la sucursal hacia el servidor central.
+        </p>
+
+        <button id="boton-sincronizar" class="boton-registrar">
+            Sincronizar ahora
+        </button>
+
+        <div id="mensaje-sincronizacion"></div>
+
+    </div>
+
+<!-- ENTRADAS DE MERCANCÍA PENDIENTES -->
+
+<div class="actividad">
+
+    <h2>Entradas de mercancía pendientes</h2>
+
+    <p>
+        Registro de productos nuevos y unidades recibidas
+        que esperan sincronización con el servidor central.
+    </p>
+
+    <div class="tabla-contenedor">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Código de operación</th>
+                    <th>Producto</th>
+                    <th>SKU</th>
+                    <th>Cantidad</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+
+            <tbody id="lista-entradas-pendientes">
+
+                <tr>
+                    <td colspan="6">
+                        No hay entradas pendientes.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+</section>
+
+
+</section>
+
+<!-- MÓDULO DE REPORTES -->
+<section id="vista-reportes" hidden>
+
+    <div class="encabezado">
+        <div>
+            <h1>Reportes gerenciales</h1>
+            <p>Consulta información de ventas e inventarios de Comercializadora Conecta.</p>
+        </div>
+    </div>
+
+    <div class="indicadores">
+
+        <div class="tarjeta">
+            <h3>Total de ventas</h3>
+            <p class="numero" id="reporte-total-ventas">0</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Ingresos generados</h3>
+            <p class="numero" id="reporte-ingresos">$0</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Ventas pendientes</h3>
+            <p class="numero" id="reporte-pendientes">0</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Entradas pendientes</h3>
+            <p class="numero" id="total-entradas-pendientes">0</p>
+            <span>Mercancía por sincronizar</span>
+        </div>
+
+    </div>
+
+    <div class="actividad">
+
+        <h2>Reporte de inventario</h2>
+
+        <table class="tabla-productos">
+            <thead>
+                <tr>
+                    <th>SKU</th>
+                    <th>Producto</th>
+                    <th>Existencias</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+
+            <tbody id="tabla-reporte-inventario">
+                <tr>
+                    <td colspan="4">No hay información disponible.</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+</main>
+
+        </main>
+
+    </div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
